@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citiline Advertising | Management System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Login Page -->
+    <div id="login-view">
+        <div style="background: white; padding: 40px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 350px;">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <div style="background-color: var(--accent-color); width: 50px; height: 50px; display: inline-flex; align-items: center; justify-content: center; color: white; border-radius: 4px; font-weight: bold; font-size: 30px;">C</div>
+                <h2 style="margin-top: 15px; color: var(--primary-color);">CitiLine Advertising</h2>
+            </div>
+            <form id="login-form">
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Username</label>
+                    <input type="text" id="username" required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px;">
+                </div>
+                <div style="margin-bottom: 30px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Password</label>
+                    <input type="password" id="password" required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px;">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+            <div id="login-error" style="color: var(--danger-color); margin-top: 15px; text-align: center; font-size: 0.9rem; display: none;">Invalid credentials</div>
+        </div>
+    </div>
+
+    <!-- App Shell (Initially Hidden) -->
+    <div id="app-shell" style="display: none; width: 100%;">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo-section">
+                <div class="logo-icon">C</div>
+                <div class="brand-name">CitiLine Advertising</div>
+            </div>
+            <div class="nav-links">
+                <div class="nav-item active" data-view="dashboard-view"><i class="fas fa-home"></i> Dashboard</div>
+                <div class="nav-item" data-view="customers-view"><i class="fas fa-users"></i> Customers</div>
+                <div class="nav-item" data-view="new-invoice-view"><i class="fas fa-file-invoice-dollar"></i> New Invoice</div>
+                <div class="nav-item" data-view="history-view"><i class="fas fa-history"></i> Invoice History</div>
+                <div class="nav-item" data-view="ledger-view"><i class="fas fa-book"></i> Ledger</div>
+                <div class="nav-item" data-view="settings-view"><i class="fas fa-cog"></i> Settings</div>
+            </div>
+            <div class="sidebar-bottom">
+                <div class="fbr-status">
+                    <div id="fbr-status-dot" class="status-dot dot-red"></div>
+                    <span id="fbr-status-text">Not Connected</span>
+                </div>
+                <div id="logout-btn" style="margin-top: 15px; cursor: pointer; color: rgba(255,255,255,0.7); font-size: 0.9rem;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main>
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view-section">
+                <h1>Dashboard</h1>
+                <div class="stats-grid" id="dashboard-stats">
+                    <!-- Stat cards injected by JS -->
+                </div>
+
+                <div class="table-container">
+                    <h3>Recent Invoices</h3>
+                    <table id="recent-invoices-table">
+                        <thead>
+                            <tr>
+                                <th>Invoice #</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Payment</th>
+                                <th>FBR Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <div class="table-container" style="max-width: 600px;">
+                    <h3>Top Customers by Revenue</h3>
+                    <table id="top-customers-table">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Total Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Customers View -->
+            <section id="customers-view" class="view-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h1>Customers</h1>
+                    <button class="btn btn-accent" id="add-customer-btn"><i class="fas fa-plus"></i> Add New Customer</button>
+                </div>
+                <div class="table-container">
+                    <input type="text" id="customer-search" placeholder="Search customers..." style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid var(--border-color); border-radius: 4px;">
+                    <table id="customers-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Company</th>
+                                <th>Phone</th>
+                                <th>NTN/CNIC</th>
+                                <th>Type</th>
+                                <th>Balance</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- New Invoice View -->
+            <section id="new-invoice-view" class="view-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h1>New Invoice</h1>
+                    <button class="btn btn-outline" id="print-invoice-btn" style="display: none;"><i class="fas fa-print"></i> Print</button>
+                </div>
+                
+                <div class="invoice-paper" id="invoice-form-container">
+                    <div class="invoice-header">
+                        <div class="header-left">
+                            <div class="logo">
+                                <div class="logo-icon">C</div>
+                                <h1 style="margin-left: 10px; color: var(--primary-color);">CitiLine Advertising</h1>
+                            </div>
+                            <p id="co-address"></p>
+                            <p id="co-phone"></p>
+                            <p id="co-email"></p>
+                        </div>
+                        <div class="header-right">
+                            <h2 style="color: var(--accent-color); font-size: 2rem; margin-bottom: 10px;">Sales Tax Invoice</h2>
+                            <p><strong>NTN:</strong> <span id="co-ntn"></span></p>
+                            <p><strong>GST:</strong> <span id="co-gst"></span></p>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 30px;" class="no-print">
+                        <div>
+                            <label style="font-weight: 600; display: block; margin-bottom: 5px;">Select Customer</label>
+                            <div style="display: flex; gap: 10px;">
+                                <select id="invoice-customer-select" style="flex-grow: 1; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px;"></select>
+                                <button class="btn btn-primary btn-sm" id="quick-add-customer"><i class="fas fa-user-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="customer-info-display" class="invoice-meta">
+                        <div class="buyer-info">
+                            <h4 style="margin-bottom: 5px;">Bill To:</h4>
+                            <p><strong id="inv-cust-name">---</strong></p>
+                            <p id="inv-cust-company"></p>
+                            <p id="inv-cust-ntn"></p>
+                            <p id="inv-cust-address"></p>
+                            <p id="inv-cust-balance-badge"></p>
+                        </div>
+                        <div class="invoice-info" style="text-align: right;">
+                            <p><strong>Invoice #:</strong> <input type="text" id="inv-number" style="width: 80px; padding: 2px;"> </p>
+                            <p><strong>Date:</strong> <input type="date" id="inv-date"> </p>
+                            <p><strong>Due Date:</strong> <input type="date" id="inv-due-date"> </p>
+                        </div>
+                    </div>
+
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px;">S#</th>
+                                <th>Description</th>
+                                <th style="width: 60px;">Qty</th>
+                                <th style="width: 80px;">Rate</th>
+                                <th style="width: 80px;">Disc</th>
+                                <th style="width: 100px;">Sale Value</th>
+                                <th style="width: 80px;">GST 18%</th>
+                                <th style="width: 100px;">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoice-items-body">
+                            <!-- 12 empty rows will be injected by JS -->
+                        </tbody>
+                    </table>
+
+                    <div style="display: grid; grid-template-columns: 1fr 250px; margin-top: 20px;">
+                        <div>
+                             <p><strong>Notes / Instructions:</strong></p>
+                             <textarea id="inv-notes" style="width: 90%; height: 60px; border: 1px solid #eee; padding: 5px;"></textarea>
+                        </div>
+                        <div class="totals-section">
+                            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 5px 0;">
+                                <span>Sub Total</span><span id="txt-sub-total">0.00</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 5px 0;">
+                                <span>Total Discount</span><span id="txt-total-discount">0.00</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 5px 0;">
+                                <span>GST Total</span><span id="txt-total-gst">0.00</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1rem; padding: 10px 0; border-bottom: 2px solid #333;">
+                                <span>Grand Total</span><span id="txt-grand-total">0.00</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 5px 0;" class="no-print">
+                                <span>Payment Rec.</span><input type="number" id="inp-payment-received" style="width: 80px; text-align: right;" value="0">
+                            </div>
+                            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 5px 0;" class="no-print">
+                                <span style="font-weight: 600; color: var(--accent-color);">Balance Due</span><span id="txt-balance-due" style="font-weight: 600; color: var(--accent-color);">0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 40px; display: flex; justify-content: space-between; align-items: flex-end;">
+                        <div id="fbr-qr-section" style="display: none;">
+                            <img id="fbr-qr-code" style="width: 100px; height: 100px;">
+                            <p style="font-size: 0.7rem;">Scan to verify on FBR Portal</p>
+                            <p style="font-size: 0.7rem;"><strong>IRN:</strong> <span id="fbr-irn"></span></p>
+                        </div>
+                        <div style="flex-grow: 1; padding: 0 40px;">
+                            <p style="font-size: 0.8rem; line-height: 1.4;">
+                                <strong>Payment Terms:</strong> Payment within 7 days, please issue cheque in favour of CITILINE ADVERTISING only. <br>
+                                <span id="co-bank"></span>
+                            </p>
+                        </div>
+                        <div style="text-align: center; border-top: 1px solid #333; width: 200px; padding-top: 5px;">
+                            <p>Authorized Signature</p>
+                            <p style="font-weight: 600; font-size: 0.8rem;">for Citiline Advertising</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; text-align: center; gap: 15px; display: flex; justify-content: center;" class="no-print">
+                    <button class="btn btn-primary" id="save-invoice-btn"><i class="fas fa-save"></i> Save Invoice</button>
+                    <button class="btn btn-accent" id="fbr-invoice-btn"><i class="fas fa-cloud-upload-alt"></i> Save & Submit to FBR</button>
+                </div>
+            </section>
+
+            <!-- Ledger View -->
+            <section id="ledger-view" class="view-section">
+                <h1>Financial Ledger</h1>
+                
+                <div class="tabs" style="display: flex; gap: 10px; margin-bottom: 20px;">
+                    <button class="btn btn-primary ledger-tab" data-tab="customer-ledger">Customer Ledger</button>
+                    <button class="btn btn-outline ledger-tab" data-tab="all-transactions">All Transactions</button>
+                </div>
+
+                <div id="customer-ledger" class="ledger-content">
+                    <div class="table-container">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <div style="display: flex; gap: 15px; align-items: center;">
+                                <label>Select Customer:</label>
+                                <select id="ledger-customer-select" style="padding: 8px; border: 1px solid var(--border-color); border-radius: 4px;"></select>
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <button class="btn btn-success btn-sm" id="btn-add-payment"><i class="fas fa-money-bill-wave"></i> Add Payment</button>
+                                <button class="btn btn-accent btn-sm" id="btn-add-debit-note"><i class="fas fa-plus-circle"></i> Debit Note</button>
+                                <button class="btn btn-outline btn-sm" id="btn-add-credit-note"><i class="fas fa-minus-circle"></i> Credit Note</button>
+                            </div>
+                        </div>
+                        <table id="customer-ledger-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Reference</th>
+                                    <th>Debit (DR)</th>
+                                    <th>Credit (CR)</th>
+                                    <th>Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="all-transactions" class="ledger-content" style="display: none;">
+                    <div class="table-container">
+                         <table id="all-ledger-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Customer</th>
+                                    <th>Description</th>
+                                    <th>Debit</th>
+                                    <th>Credit</th>
+                                    <th>Type</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings View -->
+            <section id="settings-view" class="view-section">
+                <h1>Settings</h1>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                    <div class="table-container">
+                        <h3><i class="fas fa-building"></i> Company Profile</h3>
+                        <form id="settings-company-form" style="margin-top: 20px;">
+                            <div class="form-group">
+                                <label>Business Name</label>
+                                <input type="text" name="name" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Full Address</label>
+                                <input type="text" name="address" class="form-control">
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div class="form-group">
+                                    <label>Phone</label>
+                                    <input type="text" name="phone" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" name="email" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>NTN Number</label>
+                                    <input type="text" name="ntn" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>GST Number</label>
+                                    <input type="text" name="gst_number" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Bank Account Details</label>
+                                <textarea name="bank_details" class="form-control" style="height: 60px;"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="margin-top: 15px;">Update Profile</button>
+                        </form>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 30px;">
+                        <div class="table-container">
+                            <h3><i class="fas fa-cloud-upload-alt"></i> FBR API Settings</h3>
+                            <form id="settings-fbr-form" style="margin-top: 20px;">
+                                <div class="form-group">
+                                    <label>FBR Bearer Token</label>
+                                    <input type="password" name="fbr_bearer_token" class="form-control" placeholder="Paste token here...">
+                                </div>
+                                <div class="form-group">
+                                    <label>Environment</label>
+                                    <select name="fbr_environment" class="form-control">
+                                        <option value="Sandbox">Sandbox</option>
+                                        <option value="Production">Production</option>
+                                    </select>
+                                </div>
+                                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                                    <button type="submit" class="btn btn-primary">Save Token</button>
+                                    <button type="button" class="btn btn-outline" id="test-fbr-btn">Test Connection</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="table-container">
+                            <h3><i class="fas fa-file-invoice"></i> Invoice Configuration</h3>
+                            <form id="settings-invoice-form" style="margin-top: 20px;">
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                    <div class="form-group">
+                                        <label>Invoice Prefix</label>
+                                        <input type="text" name="invoice_prefix" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Starting Number</label>
+                                        <input type="number" name="starting_invoice_number" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Default Due Days</label>
+                                        <input type="number" name="default_due_days" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Default GST %</label>
+                                        <input type="number" name="default_gst_rate" class="form-control">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="margin-top: 15px;">Save Config</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modals Overlay -->
+    <div class="modal-overlay" id="global-modal">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <h2 id="modal-title">Title</h2>
+                <i class="fas fa-times" id="close-modal" style="cursor: pointer;"></i>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
